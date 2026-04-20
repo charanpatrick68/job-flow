@@ -1,0 +1,104 @@
+.page { padding: 32px; }
+
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.heading { font-size: 26px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 4px; }
+.sub { font-size: 14px; color: var(--text2); }
+
+.btnPrimary {
+  background: var(--accent); color: #fff; border: none;
+  border-radius: var(--radius-sm); padding: 10px 20px;
+  font-size: 14px; font-weight: 500; font-family: 'DM Sans', sans-serif;
+  cursor: pointer; transition: all 0.18s; white-space: nowrap;
+}
+.btnPrimary:hover { background: #6b5ae0; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(124,106,247,0.35); }
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.statCard {
+  border-radius: var(--radius);
+  padding: 20px;
+  border: 1px solid var(--border);
+  background: var(--bg2);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s;
+}
+.statCard:hover { border-color: var(--border2); transform: translateY(-2px); }
+.statCard::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; }
+.statCard.purple::before { background: var(--accent); }
+.statCard.green::before  { background: var(--green); }
+.statCard.amber::before  { background: var(--amber); }
+.statCard.red::before    { background: var(--red); }
+.statCard.blue::before   { background: var(--blue); }
+
+.statLabel { font-size: 11px; font-weight: 500; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
+.statValue { font-size: 30px; font-weight: 700; font-family: 'Syne', sans-serif; line-height: 1; }
+.statSub   { font-size: 12px; color: var(--text3); margin-top: 6px; }
+.purpleText { color: var(--accent2); }
+.greenText  { color: var(--green); }
+.amberText  { color: var(--amber); }
+.redText    { color: var(--red); }
+.blueText   { color: var(--blue); }
+
+.chartsGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+
+.bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.cardHeader { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.cardTitle { font-size: 14px; font-weight: 600; }
+
+.btnGhost {
+  background: transparent; border: 1px solid var(--border2);
+  border-radius: var(--radius-sm); color: var(--text2);
+  padding: 6px 14px; font-size: 12px; font-family: 'DM Sans', sans-serif; cursor: pointer; transition: all 0.18s;
+}
+.btnGhost:hover { background: var(--bg3); color: var(--text); }
+
+.empty { font-size: 13px; color: var(--text3); padding: 8px 0; }
+
+.timeline { display: flex; flex-direction: column; gap: 10px; }
+
+.timelineItem {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px; border-radius: var(--radius-sm);
+  background: var(--bg3); border: 1px solid var(--border);
+  cursor: pointer; transition: border-color 0.15s;
+}
+.timelineItem:hover { border-color: var(--border2); }
+
+.dateBox { min-width: 44px; text-align: center; background: var(--accent-glow); border: 1px solid rgba(124,106,247,0.2); border-radius: var(--radius-sm); padding: 6px; }
+.dateDay { font-size: 18px; font-weight: 700; font-family: 'Syne'; color: var(--accent2); line-height: 1; }
+.dateMon { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; }
+
+.timelineInfo { flex: 1; min-width: 0; }
+.timelineCo   { font-weight: 500; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.timelineRole { font-size: 12px; color: var(--text2); }
+
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 500; white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .chartsGrid { grid-template-columns: 1fr; }
+  .bottom { grid-template-columns: 1fr; }
+  .page { padding: 16px; }
+}
+@media (max-width: 600px) { .statsGrid { grid-template-columns: 1fr 1fr; } }

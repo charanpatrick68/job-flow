@@ -1,0 +1,32 @@
+.page { min-height: 100vh; }
+
+.topbar {
+  padding: 20px 32px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  position: sticky; top: 0; z-index: 50;
+}
+.heading { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 2px; }
+.sub { font-size: 13px; color: var(--text2); }
+
+.content { padding: 32px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.empty {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 80px 32px; gap: 10px; text-align: center;
+}
+.emptyIcon { font-size: 44px; opacity: 0.4; }
+.emptyTitle { font-size: 16px; font-weight: 600; color: var(--text2); }
+.emptySub { font-size: 13px; color: var(--text3); max-width: 300px; line-height: 1.5; }
+
+@media (max-width: 900px) {
+  .topbar { padding: 16px; }
+  .content { padding: 16px; }
+}

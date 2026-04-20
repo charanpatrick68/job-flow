@@ -1,0 +1,61 @@
+.page { display: flex; flex-direction: column; height: 100%; }
+
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 32px; border-bottom: 1px solid var(--border);
+  background: var(--bg); position: sticky; top: 0; z-index: 50;
+  gap: 16px; flex-wrap: wrap;
+}
+.heading { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
+.topActions { display: flex; align-items: center; gap: 10px; }
+
+.content { padding: 24px 32px; display: flex; flex-direction: column; gap: 16px; }
+
+.btnPrimary {
+  background: var(--accent); color: #fff; border: none;
+  border-radius: var(--radius-sm); padding: 10px 18px;
+  font-size: 13px; font-weight: 500; font-family: 'DM Sans', sans-serif;
+  cursor: pointer; transition: all 0.18s; white-space: nowrap;
+}
+.btnPrimary:hover { background: #6b5ae0; transform: translateY(-1px); }
+
+/* Tabs */
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--border); }
+.tab {
+  display: flex; align-items: center; gap: 6px;
+  padding: 10px 16px; background: none; border: none;
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+  color: var(--text2); font-size: 13px; font-family: 'DM Sans', sans-serif;
+  cursor: pointer; transition: all 0.18s; white-space: nowrap;
+}
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--accent2); font-weight: 500; border-bottom-color: var(--accent); }
+.tabCount {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 18px; height: 18px; padding: 0 4px;
+  background: var(--bg3); color: var(--text3);
+  font-size: 10px; border-radius: 20px; font-weight: 600;
+}
+.tab.active .tabCount { background: var(--accent-glow); color: var(--accent2); }
+
+/* Table */
+.tableCard { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.tableWrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; min-width: 700px; }
+.table thead th {
+  text-align: left; font-size: 11px; font-weight: 500; color: var(--text3);
+  text-transform: uppercase; letter-spacing: 0.06em;
+  padding: 12px 16px; border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+/* Empty */
+.empty { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 32px; gap: 10px; }
+.emptyIcon { font-size: 40px; opacity: 0.4; }
+.emptyTitle { font-size: 16px; font-weight: 600; color: var(--text2); }
+.emptySub { font-size: 13px; color: var(--text3); margin-bottom: 4px; }
+
+@media (max-width: 900px) {
+  .topbar { padding: 16px; }
+  .content { padding: 16px; }
+}

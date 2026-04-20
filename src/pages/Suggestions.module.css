@@ -1,0 +1,130 @@
+.page { min-height: 100vh; }
+
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 32px; border-bottom: 1px solid var(--border);
+  background: var(--bg); position: sticky; top: 0; z-index: 50;
+  gap: 16px; flex-wrap: wrap;
+}
+.heading { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 2px; }
+.sub { font-size: 13px; color: var(--text2); }
+
+.apiNote {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; color: var(--text3);
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 8px 14px;
+}
+.apiDot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 6px rgba(34,197,94,0.5);
+  flex-shrink: 0;
+}
+
+.content { padding: 32px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 16px;
+}
+
+/* Job card */
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.card::after {
+  content: '';
+  position: absolute; top: 0; right: 0;
+  width: 60px; height: 60px;
+  background: radial-gradient(circle at top right, rgba(124,106,247,0.07), transparent 70%);
+  pointer-events: none;
+}
+.card:hover { border-color: var(--border2); transform: translateY(-2px); box-shadow: var(--shadow); }
+
+.cardTop { display: flex; flex-direction: column; gap: 6px; }
+
+.platformRow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.platform {
+  font-size: 10px; font-weight: 600; color: var(--accent2);
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+.locBadge {
+  display: inline-flex; align-items: center;
+  padding: 2px 9px; border-radius: 20px; font-size: 10px; font-weight: 500;
+}
+
+.role { font-size: 15px; font-weight: 600; font-family: 'DM Sans', sans-serif; color: var(--text); }
+.company { font-size: 12px; color: var(--text3); }
+
+.desc { font-size: 12px; color: var(--text2); line-height: 1.55; flex: 1; }
+
+.metaRow {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.salary { font-size: 13px; font-weight: 500; color: var(--cyan); }
+.rating { font-size: 12px; color: var(--amber); font-weight: 500; }
+
+.actions { display: flex; gap: 8px; }
+
+.btnPrimary {
+  flex: 1;
+  background: var(--accent); color: #fff; border: none;
+  border-radius: var(--radius-sm); padding: 9px 14px;
+  font-size: 13px; font-weight: 500; font-family: 'DM Sans', sans-serif;
+  cursor: pointer; transition: all 0.18s; text-align: center;
+}
+.btnPrimary:hover { background: #6b5ae0; }
+
+.btnGhost {
+  flex: 1;
+  background: transparent; border: 1px solid var(--border2);
+  border-radius: var(--radius-sm); color: var(--text2);
+  padding: 9px 14px; font-size: 13px; font-family: 'DM Sans', sans-serif;
+  cursor: pointer; transition: all 0.18s; text-align: center;
+}
+.btnGhost:hover { background: var(--bg3); color: var(--text); }
+
+/* Loading */
+.loadingWrap {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 80px 32px; gap: 16px;
+}
+.spinner {
+  width: 32px; height: 32px;
+  border: 2px solid var(--border2);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loadingText { font-size: 14px; color: var(--text3); }
+
+/* Error */
+.errorWrap {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 80px 32px; gap: 10px; text-align: center;
+}
+.errorIcon  { font-size: 44px; opacity: 0.5; }
+.errorTitle { font-size: 16px; font-weight: 600; color: var(--text2); }
+.errorSub   { font-size: 13px; color: var(--text3); margin-bottom: 8px; }
+
+@media (max-width: 900px) {
+  .topbar  { padding: 16px; }
+  .content { padding: 16px; }
+}
